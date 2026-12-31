@@ -33,5 +33,7 @@ tmp/*
 
 # 本地环境、TensorRT 引擎（按显卡/TRT 版本生成，需自行构建）与备份文件
 .venv/
+runtime/
+_dl/
 *.engine
 *.bak*

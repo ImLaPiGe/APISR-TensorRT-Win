@@ -2,11 +2,11 @@
 setlocal
 
 set "ROOT=%~dp0"
-set "PYW=%ROOT%.venv\Scripts\pythonw.exe"
+set "PYW=%ROOT%runtime\python\pythonw.exe"
 
 if not exist "%PYW%" (
     echo 错误：找不到 %PYW%
-    echo 请先在本目录创建 .venv（见 APISR-Tool.bat 内的安装命令）。
+    echo 请参考 README_TensorRT_CUDA.md 确认项目内 runtime\python 独立运行时完整。
     pause
     exit /b 1
 )

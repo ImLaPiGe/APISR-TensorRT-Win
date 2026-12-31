@@ -11,22 +11,27 @@
 
 - 双击 `APISR-Tool.bat`（带控制台，便于看报错）
 - 或双击 `APISR-Tool-fast.bat`（无控制台窗口，pythonw 启动）
-- 两者直接使用项目内 `.venv`（约 2.6GB，含 TensorRT 10.16 CUDA13 运行库），不需要 conda 环境
+- 两者直接使用项目内独立 Python 运行时 `runtime\python\python.exe`（CPython 3.13.18 独立发行包，已内置 TensorRT 10.16 CUDA13 等全部依赖，约 2.8GB），完全位于项目目录内，**不依赖 anaconda / 系统 Python / conda 环境**，整个 `D:\4k\APISR-main` 文件夹可整体移动
 
-## 重新创建环境（如 .venv 损坏或迁移目录）
+## 项目内独立运行时（不依赖 anaconda）
+
+`runtime\python\` 来自 [python-build-standalone](https://github.com/astral-sh/python-build-standalone) 的 `cpython-3.13.18+20261215-x86_64-pc-windows-msvc-install_only`，标准库、DLL 与依赖包都在该目录内（已加入 `.gitignore`，不随仓库提交）。
+
+如运行时损坏，可重新下载该独立发行包解压为 `runtime\python`，再安装依赖：
 
 ```bat
-python -m venv .venv
-.venv\Scripts\python.exe -m pip install numpy pillow opencv-python PyQt5 "tensorrt==10.16.1.11" cuda-python
+runtime\python\python.exe -m pip install numpy==2.6.0 pillow opencv-python PyQt5 "tensorrt==10.16.1.11" cuda-python
 ```
+
+（其他机器克隆仓库后同理：自备 Python 3.13 环境或独立发行包，安装上面这组依赖即可，不需要 conda。）
 
 ## 重新构建 TensorRT 引擎
 
 TensorRT 引擎与显卡架构、TensorRT 版本绑定；换显卡或升级 TensorRT 后需要重建：
 
 ```bat
-.venv\Scripts\python.exe build_trt_engines.py
-.venv\Scripts\python.exe build_trt_engines.py 4xGRL   :: 只重建指定模型
+runtime\python\python.exe build_trt_engines.py
+runtime\python\python.exe build_trt_engines.py 4xGRL   :: 只重建指定模型
 ```
 
 | 模型 | 源 ONNX | 引擎 | 精度 | 优化/最大单边 | 构建耗时 |

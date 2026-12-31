@@ -3,9 +3,9 @@
 从 pretrained/onnx/*.onnx 重新生成 APISR 的 TensorRT 引擎（pretrained/trt/*.engine）。
 TensorRT 引擎与显卡架构、TensorRT 版本绑定；换显卡或升级 TensorRT 后需要重跑本脚本。
 
-用法（在项目根目录、使用 .venv）：
-    .venv\\Scripts\\python.exe build_trt_engines.py            # 构建全部 3 个引擎（约 5~7 分钟）
-    .venv\\Scripts\\python.exe build_trt_engines.py 4xGRL      # 只构建指定模型
+用法（在项目根目录、使用项目内独立 Python）：
+    runtime\\python\\python.exe build_trt_engines.py            # 构建全部 3 个引擎（约 5~7 分钟）
+    runtime\\python\\python.exe build_trt_engines.py 4xGRL      # 只构建指定模型
 """
 import os
 import sys

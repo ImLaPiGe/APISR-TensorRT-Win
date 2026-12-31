@@ -7,7 +7,7 @@ TensorRT 版本：使用 NVIDIA TensorRT (CUDA) 推理，NVIDIA 显卡专用。
 - 精度：4xGRL 用 FP32 引擎（官方模型 FP16 会出错）；4xRRDB / 2xRRDB 用 FP16 引擎（Tensor Core 加速）
 - 推理走 TensorRT Python API + cuda-python 运行库，不依赖 PyTorch
 - 切块超分与融合逻辑与原版一致
-放置于 APISR 项目根目录（与 app.py 同级），用项目内 .venv 运行（见 APISR-Tool.bat）。
+放置于 APISR 项目根目录（与 app.py 同级），用项目内独立运行时 runtime/python/python.exe 运行（见 APISR-Tool.bat），不依赖 conda。
 """
 import os
 import sys
